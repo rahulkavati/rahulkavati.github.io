@@ -1,6 +1,6 @@
 (function () {
   /* ---------- Tab routing (#about, #work, ...) ---------- */
-  var VIEWS = ['about', 'work', 'projects', 'research', 'writing', 'lists'];
+  var VIEWS = ['about', 'work', 'projects', 'research', 'writing', 'stack'];
 
   function route() {
     var h = (location.hash || '').slice(1);
@@ -75,8 +75,9 @@
 
   /* Optional: preview any photo without renaming files */
   var f = document.getElementById('fi');
-  document.getElementById('ld').onclick = function () { f.click(); };
-  f.onchange = function () {
+  var loadButton = document.getElementById('ld');
+  if (loadButton && f) loadButton.onclick = function () { f.click(); };
+  if (f) f.onchange = function () {
     var file = f.files[0]; if (!file) return;
     var u = URL.createObjectURL(file), im = new Image();
     im.onload = function () { fromImg(im); URL.revokeObjectURL(u); };
