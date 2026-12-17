@@ -1,0 +1,214 @@
+---
+import Base from '../layouts/Base.astro';
+import Sketch from '../components/Sketch.astro';
+import Sky from '../components/Sky.astro';
+
+const shipped = [
+  {
+    name: 'Sprig', sketch: 'sprig', href: 'https://sprig.rahulkavati.com',
+    tech: 'Rust · React · TypeScript · local LLM',
+    desc: 'Your semester in one calm place: turns a syllabus into a roadmap to the grade you want. Every answer shows its page, and the AI runs on your Mac with Wi-Fi off.',
+    note: 'Wi-Fi off? Still answers.',
+  },
+  {
+    name: 'Resume 26', sketch: 'resume26', href: 'https://resume26.rahulkavati.com',
+    tech: 'iPhone · Android · on-device',
+    desc: 'A free resume builder with no account and no upload. 21 designs, real PDFs, and an ATS check that runs on your phone.',
+    note: 'No login: a resume is your whole history.',
+  },
+  {
+    name: 'Evidence-Aware Clinical AI', sketch: 'research', href: 'https://research.rahulkavati.com',
+    tech: 'Python · XGBoost · calibration',
+    desc: 'My master’s project: early sepsis warning on 40,336 ICU stays. It flags 84.1% of septic patients before onset, and escalating just 9.2% of hours catches 47.5% of sepsis hours.',
+    note: 'Unsure → hand it to a human.',
+  },
+  {
+    name: 'SuperQuick', sketch: 'superquick', href: 'https://superquick.in',
+    tech: 'Flutter · Firebase · FCM · built solo',
+    desc: 'Groceries in 10–15 minutes. Four Flutter apps (customer, delivery, store, dark-store inventory) kept in sync in real time.',
+    note: 'Four apps, one developer.',
+  },
+] as const;
+
+const lab = [
+  { name: 'Lumi', sketch: 'lumi', desc: 'A personal AI I’m building now. More soon.' },
+  { name: 'Career agent', sketch: 'career', desc: 'Local-first desktop app that tailors resumes and fills applications, then stops at Review. You press Submit.' },
+  { name: 'Mood Circle', sketch: 'mood', desc: 'Share how you feel with face stickers, only with a small circle you trust. In beta on iOS and Android.' },
+] as const;
+
+const work = [
+  { when: '2025', role: 'Research Assistant · CSU Dominguez Hills',
+    desc: 'Federated learning with CKKS homomorphic encryption for health IoT, moving encryption cost from wearables to edge nodes.',
+    stack: 'TensorFlow · CKKS · Python' },
+  { when: '2022 — 2024', role: 'Full Stack Engineer · Floryn Health',
+    desc: 'Joined as a Flutter developer, moved to backend: Spring Boot services for healthcare, JWT auth on Spring Boot 3, Jenkins CI/CD on GCP for about 3× more frequent deploys.',
+    stack: 'Java · Spring Boot · PostgreSQL · Docker · GCP' },
+  { when: '2020 — 2022', role: 'Freelance Flutter Developer',
+    desc: 'Production iOS and Android apps for founders in India, the US and Canada: e-billing, digital cards, a short-video app.',
+    stack: 'Flutter · Dart · Firebase' },
+];
+
+const papers = [
+  { venue: 'IEEE CCWC 2026', title: 'Securing Federated Learning in Health IoT with Edge-Assisted Homomorphic Encryption', href: 'https://doi.org/10.1109/CCWC67433.2026.11393779' },
+  { venue: 'Sensors 2025', title: 'End-to-End Privacy-Aware Federated Learning for Wearable Health Devices via Encrypted Aggregation', href: 'https://doi.org/10.3390/s25227023' },
+];
+
+const road = [
+  { when: 'Now · San Francisco', text: 'Lumi, the career agent, Mood Circle. And looking for my next team.' },
+  { when: '2026 · California', text: 'Shipped Sprig and Resume 26. Finished the clinical AI master’s project.' },
+  { when: '2025 · Long Beach', text: 'M.S. research: federated learning, sensor-network energy studies, two papers.' },
+  { when: '2022 — 2024 · Hyderabad', text: 'Floryn Health: from Flutter to Spring Boot backends and CI/CD.' },
+  { when: '2020 · Hyderabad', text: 'Flutter UI studies, YOLO object detection, encrypting API headers.', link: { label: 'Old GitHub: netfreaker', href: 'https://github.com/netfreaker' } },
+  { when: '2019 · Hyderabad', text: 'First repo: hello-world.' },
+];
+---
+<Base
+  title="Rahul Kavati — Software Engineer"
+  description="Software engineer in San Francisco. I build calm, private software: apps that keep your data on your device, and AI that says when it isn’t sure."
+>
+  <div class="wrap">
+    <Sky />
+
+    <header class="side">
+      <div>
+        <p class="lbl">
+          <span class="t-morning">Good morning</span><span class="t-day">Good afternoon</span><span class="t-evening">Good evening</span><span class="t-night">Working late too?</span>
+        </p>
+        <h1 class="name display">Rahul Kavati</h1>
+        <p class="tagline display">Thinks on paper.<br /><span>Then ships it.</span></p>
+        <p class="bio">Software engineer in San Francisco. I build calm, private software: apps that keep your data on your device, and AI that says when it isn’t sure.</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Open to software engineering roles</p>
+
+        <nav class="sections" aria-label="Sections">
+          <a href="#shipped">Shipped</a>
+          <a href="#now">Building now</a>
+          <a href="#experience">Experience</a>
+          <a href="#research">Research</a>
+          <a href="#road">The road</a>
+        </nav>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="desk-box">
+          <p class="lbl">On the desk · <span class="t-morning">morning</span><span class="t-day">daylight</span><span class="t-evening">lamp-lit</span><span class="t-night">night</span> desk</p>
+          <p id="sf-line" hidden>It’s <b id="sf-time"></b> in San Francisco.</p>
+          <p>Now building: <b>Lumi</b>, a personal AI</p>
+        </div>
+        <p class="links">
+          <a href="https://github.com/rahulkavati">GitHub</a>
+          <a href="https://www.linkedin.com/in/rahulkavati/">LinkedIn</a>
+          <a href="mailto:rahulkavati.us@gmail.com">rahulkavati.us@gmail.com</a>
+        </p>
+      </div>
+    </header>
+
+    <main id="main" class="content">
+      <section class="intro" aria-label="About">
+        <p>I started in <b>2019</b> with a hello-world repo in Hyderabad. Then came Flutter apps for founders in India, the US and Canada, and backend systems for a healthcare company. Then an M.S. in Computer Science, where I research AI that knows when its evidence isn’t enough.</p>
+        <p>Now I ship my own products. Every one starts as a rough pen sketch, and every one keeps your data yours.</p>
+      </section>
+
+      <section id="shipped" aria-labelledby="shipped-h">
+        <h2 id="shipped-h" class="lbl">Shipped · first a sketch, then the real thing</h2>
+        <div class="ships">
+          {shipped.map((p) => (
+            <a class="ship" href={p.href} target="_blank" rel="noreferrer">
+              <div class="card"><Sketch name={p.sketch} /></div>
+              <div>
+                <h3 class="display">{p.name} <span class="arrow" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></h3>
+                <p class="tech">{p.tech}</p>
+                <p class="desc">{p.desc}</p>
+                <p class="note hand">{p.note}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="now" aria-labelledby="now-h">
+        <h2 id="now-h" class="lbl">Building now · on the desk</h2>
+        <div class="lab">
+          {lab.map((p) => (
+            <article>
+              <div class="art"><Sketch name={p.sketch} /></div>
+              <h3 class="display">{p.name}</h3>
+              <p>{p.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="exp-h">
+        <h2 id="exp-h" class="lbl">Experience</h2>
+        <div class="rows">
+          {work.map((w) => (
+            <div class="row">
+              <span class="when">{w.when}</span>
+              <div>
+                <h3>{w.role}</h3>
+                <p>{w.desc}</p>
+                <p class="stack">{w.stack}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="research" aria-labelledby="res-h">
+        <h2 id="res-h" class="lbl">Research</h2>
+        <div class="rows" style="gap:20px">
+          {papers.map((p) => (
+            <div class="row">
+              <span class="when">{p.venue}</span>
+              <p class="paper"><a href={p.href} target="_blank" rel="noreferrer">{p.title} ↗<span class="sr"> (opens in a new tab)</span></a></p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="road" aria-labelledby="road-h">
+        <h2 id="road-h" class="lbl">The road · drawn in one line</h2>
+        <div class="road-wrap">
+          <svg class="line" viewBox="0 0 34 600" preserveAspectRatio="none" aria-hidden="true"><path d="M11 2 C 2 70, 22 120, 11 190 S 2 300, 13 370 S 22 470, 10 540 S 12 590, 11 598" /></svg>
+          <ol class="road">
+          {road.map((r) => (
+            <li>
+              <p class="lbl">{r.when}</p>
+              <p>{r.text}{r.link && <> <a href={r.link.href}>{r.link.label}</a></>}</p>
+            </li>
+          ))}
+          </ol>
+        </div>
+      </section>
+
+      <footer>
+        <p>Sketched by hand, built by hand. No analytics, no cookies, no trackers.</p>
+        <p>This page changes with your time of day.
+          <span class="t-morning">Come back tonight to see the lamp come on.</span><span class="t-day">Come back this evening, when the light turns warm.</span><span class="t-evening">Stay a little longer: it gets dark soon.</span><span class="t-night">Come back in the morning to see the sunrise.</span>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script is:inline>
+    // Rahul's local time, and which section is on screen.
+    (function () {
+      try {
+        var t = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' });
+        document.getElementById('sf-time').textContent = t;
+        document.getElementById('sf-line').hidden = false;
+      } catch (e) {}
+      if (!('IntersectionObserver' in window)) return;
+      var links = {};
+      document.querySelectorAll('.sections a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          Object.keys(links).forEach(function (id) { links[id].removeAttribute('aria-current'); });
+          if (links[e.target.id]) links[e.target.id].setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-35% 0px -60% 0px' });
+      Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    })();
+  </script>
+</Base>

@@ -1,0 +1,193 @@
+/* ---------- Time-of-day themes ----------
+   The inline script in Base.astro sets <html data-time="morning|day|evening|night">.
+   Without JavaScript the page stays on the daylight look. */
+:root {
+  --bg: #FBFAF7; --ink: #141414; --muted: #575757; --accent: #2A55B5;
+  --card: #FFFFFF; --line: #E6E4DE;
+  --light: radial-gradient(ellipse 1300px 520px at 55% -8%, rgba(255,255,255,.85), rgba(255,255,255,0) 72%);
+  --grain: url(/grain-light.png); --grain-blend: multiply; --grain-op: .6;
+  --shadow: 0 1px 2px rgba(0,0,0,.10), 0 6px 16px rgba(0,0,0,.06);
+  color-scheme: light;
+}
+:root[data-time="morning"] {
+  --bg: #F6F0E4; --ink: #1D1B17; --muted: #5D574C; --accent: #A8430E;
+  --card: #FFFBF3; --line: #E2D6C0;
+  --light: radial-gradient(ellipse 900px 640px at 0% 0%, rgba(255,190,110,.38), rgba(255,190,110,0) 72%);
+}
+:root[data-time="evening"] {
+  --bg: #EFE3CF; --ink: #2A1F14; --muted: #62513E; --accent: #9E3519;
+  --card: #F8EEDD; --line: #E2D0B2;
+  --light: radial-gradient(ellipse 760px 560px at 100% 0%, rgba(255,150,60,.30), rgba(255,150,60,0) 72%);
+}
+:root[data-time="night"] {
+  --bg: #11151D; --ink: #ECE7DC; --muted: #A7A196; --accent: #F2B544;
+  --card: #181E29; --line: #2A3242;
+  --light: radial-gradient(circle 560px at 14% 62%, rgba(242,181,68,.16), rgba(242,181,68,0) 72%);
+  --grain: url(/grain-dark.png); --grain-blend: screen; --grain-op: .7;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 16px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+
+/* Words and drawings that belong to one time of day */
+.t-morning, .t-day, .t-evening, .t-night { display: none; }
+:root:not([data-time]) .t-day,
+:root[data-time="day"] .t-day,
+:root[data-time="morning"] .t-morning,
+:root[data-time="evening"] .t-evening,
+:root[data-time="night"] .t-night { display: inline; }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; min-height: 100vh;
+  color: var(--ink);
+  font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+/* Light in the room, then paper grain: both fixed, behind everything */
+body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; }
+body::before { background: var(--light); }
+body::after { background-image: var(--grain); background-size: 256px 256px; mix-blend-mode: var(--grain-blend); opacity: var(--grain-op); }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--accent); color: var(--bg); }
+h1, h2, h3, p { margin: 0; }
+.display { font-family: 'Bricolage Grotesque Variable', 'Instrument Sans', sans-serif; }
+.hand { font-family: 'Caveat', cursive; }
+.lbl { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -48px; background: var(--ink); color: var(--bg); padding: 8px 14px; z-index: 10; }
+.skip:focus { top: 12px; }
+
+/* Pen strokes for sketches */
+.pen { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pen-a { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.inkf { fill: var(--ink); } .accf { fill: var(--accent); }
+svg .hand { fill: var(--ink); }
+
+/* ---------- Layout ---------- */
+.wrap { position: relative; max-width: 1280px; margin: 0 auto; padding: 0 48px; display: flex; gap: 80px; }
+.side {
+  flex: 0 0 380px; position: sticky; top: 0; height: 100vh; height: 100dvh;
+  padding: 80px 0 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+}
+.content { flex: 1 1 auto; min-width: 0; padding: 80px 0 64px; }
+
+/* Sidebar */
+.name { font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: -1.5px; white-space: nowrap; margin-top: 14px; }
+.tagline { margin-top: 18px; font-size: 24px; line-height: 1.25; font-weight: 600; }
+.tagline span { color: var(--accent); }
+.bio { margin-top: 14px; color: var(--muted); max-width: 340px; }
+.status { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.sections { margin-top: 40px; display: flex; flex-direction: column; gap: 4px; }
+.sections a {
+  display: flex; align-items: center; gap: 14px; padding: 6px 0; text-decoration: none;
+  font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.sections a::before { content: ""; width: 32px; height: 1px; background: currentColor; transition: width .2s ease; }
+.sections a:hover, .sections a[aria-current="true"] { color: var(--ink); font-weight: 600; }
+.sections a:hover::before, .sections a[aria-current="true"]::before { width: 64px; height: 2px; }
+.desk-box { border: 1.5px solid var(--ink); border-radius: 4px; padding: 16px 20px; font-size: 15px; display: flex; flex-direction: column; gap: 6px; max-width: 340px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; font-weight: 500; }
+
+/* Drawn sky */
+.sky { position: absolute; top: 40px; right: 48px; width: 180px; height: 140px; pointer-events: none; }
+
+/* Sections */
+section { margin-bottom: 104px; scroll-margin-top: 48px; }
+section > .lbl { margin-bottom: 28px; }
+.intro { padding-right: 190px; }
+.intro p { font-size: 19px; max-width: 640px; }
+.intro p + p { margin-top: 18px; color: var(--muted); }
+
+.ships { display: flex; flex-direction: column; gap: 48px; }
+.ship { display: flex; gap: 20px 32px; align-items: flex-start; text-decoration: none; color: inherit; }
+.ship:hover { color: inherit; }
+.ship .card { flex: 0 0 200px; background: var(--card); border-radius: 3px; box-shadow: var(--shadow); padding: 8px 10px; transition: transform .25s ease; }
+.ship:nth-child(odd) .card { transform: rotate(-1.2deg); }
+.ship:nth-child(even) .card { transform: rotate(1deg); }
+.ship:hover .card { transform: rotate(0) translateY(-2px); }
+.ship svg { display: block; width: 100%; height: auto; }
+.ship h3 { font-size: 26px; font-weight: 600; transition: color .2s ease; }
+.ship:hover h3 { color: var(--accent); }
+.ship h3 .arrow { color: var(--accent); display: inline-block; transition: transform .2s ease; }
+.ship:hover h3 .arrow { transform: translate(3px, -3px); }
+.tech { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.ship .desc { margin-top: 10px; }
+.note { margin-top: 10px; font-size: 22px; line-height: 1.2; color: var(--accent); }
+
+.lab { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.lab article { background: var(--card); border-radius: 4px; padding: 20px 24px 24px; box-shadow: var(--shadow); }
+.lab article:nth-child(1) { transform: rotate(-1deg); }
+.lab article:nth-child(2) { transform: rotate(.8deg); }
+.lab article:nth-child(3) { transform: rotate(-.6deg); }
+.lab .art { border-bottom: 1px solid var(--line); padding: 0 16% 6px; }
+.lab svg { display: block; width: 100%; height: auto; }
+.lab h3 { margin-top: 16px; font-size: 22px; font-weight: 600; }
+.lab p { margin-top: 4px; font-size: 15px; color: var(--muted); }
+
+.rows { display: flex; flex-direction: column; gap: 32px; }
+.row { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 32px; }
+.row .when { font-size: 14px; color: var(--muted); padding-top: 2px; }
+.row h3 { font-size: 19px; font-weight: 600; }
+.row p { color: var(--muted); margin-top: 4px; }
+.row .stack { margin-top: 8px; font-size: 14px; color: var(--accent); }
+.row p.paper { color: var(--ink); margin-top: 0; }
+.paper a { text-decoration: none; font-weight: 600; }
+
+.road-wrap { position: relative; padding-left: 44px; }
+.road { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 34px; }
+.road-wrap .line { position: absolute; left: 0; top: 8px; bottom: 30px; width: 34px; height: calc(100% - 38px); }
+.road-wrap .line path { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.road li { position: relative; }
+.road li::before {
+  content: ""; position: absolute; left: -33px; top: 6px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--ink);
+}
+.road li:first-child::before { background: var(--accent); border-color: var(--accent); }
+.road li:first-child .lbl { color: var(--accent); }
+.road p:not(.lbl) { margin-top: 4px; }
+
+footer { border-top: 1.5px solid var(--ink); padding-top: 24px; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- Short laptop screens: keep the pinned sidebar inside the window ---------- */
+@media (min-width: 1024px) and (max-height: 780px) {
+  .side { padding: 48px 0 32px; }
+  .sections { margin-top: 24px; }
+  .bio { font-size: 15px; }
+}
+@media (min-width: 1024px) and (max-height: 680px) {
+  .desk-box { display: none; }
+  .tagline { font-size: 21px; }
+}
+
+/* ---------- Tablet and phone: sidebar becomes the top of the page ---------- */
+@media (max-width: 1023px) {
+  .wrap { flex-direction: column; gap: 0; padding: 0 24px; }
+  .side { position: static; height: auto; padding: 64px 0 40px; }
+  .sections { display: none; }
+  .content { padding-top: 16px; }
+  .sky { top: 28px; right: 16px; width: 126px; height: 98px; }
+  .intro { padding-right: 0; }
+  section { margin-bottom: 80px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .name { font-size: clamp(34px, 10vw, 46px); }
+  .ship { flex-direction: column; }
+  .ship .card { flex-basis: auto; width: 220px; }
+  .lab { grid-template-columns: minmax(0, 1fr); }
+  .lab article { transform: none !important; }
+  .lab .art { padding: 0 24% 6px; }
+  .sky { top: 10px; right: 10px; width: 92px; height: 72px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

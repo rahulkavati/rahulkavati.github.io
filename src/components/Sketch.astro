@@ -1,0 +1,45 @@
+---
+// Pen sketches. Each drawing uses the current theme's ink and accent colours.
+// To use a hand-drawn sketch instead, replace a body with your traced SVG paths.
+interface Props { name: 'sprig' | 'resume26' | 'research' | 'superquick' | 'lumi' | 'career' | 'mood'; }
+const { name } = Astro.props;
+const art = {
+  "sprig": {
+    "viewBox": "0 0 320 240",
+    "label": "Pen sketch of Sprig: a laptop window with a little sprout character",
+    "body": "<rect class=\"pen\" x=\"46\" y=\"30\" width=\"228\" height=\"150\" rx=\"9\"/><path class=\"pen\" d=\"M47 50 H273\"/><circle class=\"inkf\" cx=\"60\" cy=\"40\" r=\"3\"/><circle class=\"inkf\" cx=\"71\" cy=\"40\" r=\"3\"/><circle class=\"inkf\" cx=\"82\" cy=\"40\" r=\"3\"/><path class=\"pen\" d=\"M68 76 H176 M68 93 H190 M68 110 H148\"/><rect class=\"pen-a\" x=\"68\" y=\"124\" width=\"46\" height=\"20\" rx=\"5\"/><text class=\"hand\" x=\"77\" y=\"139\" font-size=\"15\">p. 2</text><path class=\"pen\" d=\"M214 168 c-17 0 -23 -15 -19 -29 c4 -14 13 -20 21 -20 c9 0 18 6 22 20 c4 14 -2 29 -19 29 z\"/><circle class=\"inkf\" cx=\"209\" cy=\"146\" r=\"2.2\"/><circle class=\"inkf\" cx=\"224\" cy=\"146\" r=\"2.2\"/><path class=\"pen\" d=\"M211 154 q5 4 10 0\"/><path class=\"pen\" d=\"M217 119 q0 -12 6 -18\"/><path class=\"pen-a\" d=\"M223 101 q14 -9 23 2 q-12 9 -23 -2 z\"/><path class=\"pen\" d=\"M22 192 H298 l-16 12 H38 z\"/>"
+  },
+  "resume26": {
+    "viewBox": "0 0 320 240",
+    "label": "Pen sketch of Resume 26: a phone showing a resume and an ATS check badge",
+    "body": "<rect class=\"pen\" x=\"108\" y=\"14\" width=\"104\" height=\"212\" rx=\"16\"/><path class=\"pen\" d=\"M146 26 H174\"/><circle class=\"pen\" cx=\"134\" cy=\"54\" r=\"11\"/><path class=\"pen\" d=\"M152 48 H196\" style=\"stroke-width:3.5\"/><path class=\"pen\" d=\"M152 60 H184 M124 82 H196 M124 94 H190 M124 106 H170 M124 126 H196 M124 138 H186 M124 150 H160 M124 170 H196 M124 182 H176\"/><path class=\"pen\" d=\"M124 74 H150 M124 118 H146 M124 162 H142\" style=\"stroke-width:3\"/><circle class=\"pen-a\" cx=\"226\" cy=\"40\" r=\"22\"/><path class=\"pen-a\" d=\"M215 40 l7 7 l13 -14\"/><text class=\"hand\" x=\"236\" y=\"80\" font-size=\"17\">ATS 97</text>"
+  },
+  "research": {
+    "viewBox": "0 0 320 240",
+    "label": "Pen sketch of the clinical AI: a risk chart with an unsure zone handed to a doctor",
+    "body": "<path class=\"pen\" d=\"M40 24 V200 H292\"/><path class=\"pen-a\" d=\"M40 118 H292\" style=\"stroke-dasharray:6 6\"/><rect class=\"pen\" x=\"150\" y=\"94\" width=\"56\" height=\"48\" rx=\"4\" style=\"stroke-dasharray:3 5\"/><path class=\"pen\" d=\"M44 182 C 70 178, 82 170, 104 168 S 136 150, 160 132 S 190 118, 204 110 S 236 70, 262 52 S 282 40, 290 36\"/><circle class=\"accf\" cx=\"262\" cy=\"52\" r=\"4.5\"/><text class=\"hand\" x=\"268\" y=\"76\" font-size=\"15\">alarm</text><path class=\"pen-a\" d=\"M164 92 q-6 -28 -38 -40\"/><path class=\"pen-a\" d=\"M126 52 l9 -1 M126 52 l4 8\"/><circle class=\"pen\" cx=\"104\" cy=\"34\" r=\"8\"/><path class=\"pen\" d=\"M104 42 v16 M94 50 h20\"/><text class=\"hand\" x=\"54\" y=\"80\" font-size=\"16\">ask a human</text><text class=\"hand\" x=\"154\" y=\"160\" font-size=\"15\">unsure</text>"
+  },
+  "superquick": {
+    "viewBox": "0 0 320 240",
+    "label": "Pen sketch of SuperQuick: four phones and a ten-minute clock",
+    "body": "<rect class=\"pen\" x=\"40\" y=\"58\" width=\"62\" height=\"124\" rx=\"10\" style=\"opacity:.45\"/><rect class=\"pen\" x=\"78\" y=\"46\" width=\"62\" height=\"124\" rx=\"10\" style=\"opacity:.65\"/><rect class=\"pen\" x=\"116\" y=\"34\" width=\"62\" height=\"124\" rx=\"10\" style=\"opacity:.85\"/><rect class=\"pen\" x=\"154\" y=\"22\" width=\"70\" height=\"140\" rx=\"11\"/><path class=\"pen\" d=\"M166 52 h20 v20 h-20 z M192 52 h20 v20 h-20 z M166 80 h20 v20 h-20 z M192 80 h20 v20 h-20 z\"/><path class=\"pen-a\" d=\"M166 118 h46 v18 h-46 z\"/><path class=\"pen\" d=\"M176 124 l6 6 l10 -10\" style=\"stroke:var(--accent)\"/><circle class=\"pen-a\" cx=\"262\" cy=\"150\" r=\"30\"/><path class=\"pen-a\" d=\"M262 130 V150 L276 158\"/><text class=\"hand\" x=\"234\" y=\"204\" font-size=\"17\">10–15 min</text><text class=\"hand\" x=\"56\" y=\"212\" font-size=\"16\">4 apps, 1 developer</text>"
+  },
+  "lumi": {
+    "viewBox": "0 0 280 214",
+    "label": "Pen sketch of Lumi: a small glowing light with a speech bubble",
+    "body": "<circle class=\"pen\" cx=\"120\" cy=\"104\" r=\"34\"/><circle class=\"accf\" cx=\"120\" cy=\"104\" r=\"12\" style=\"opacity:.8\"/><path class=\"pen-a\" d=\"M120 56 V44 M120 152 V164 M72 104 H60 M168 104 H180 M86 70 L78 62 M154 70 L162 62 M86 138 L78 146 M154 138 L162 146\"/><path class=\"pen\" d=\"M188 52 h70 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-46 l-14 12 v-12 h-10 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10 z\"/><path class=\"pen\" d=\"M198 68 H254 M198 80 H236\"/>"
+  },
+  "career": {
+    "viewBox": "0 0 280 214",
+    "label": "Pen sketch of the career agent: a form that stops at Review, with a hand pressing Submit",
+    "body": "<rect class=\"pen\" x=\"30\" y=\"24\" width=\"160\" height=\"176\" rx=\"8\"/><path class=\"pen\" d=\"M48 50 H170 M48 66 H140 M48 92 H170 M48 108 H120 M48 134 H170\"/><rect class=\"pen\" x=\"48\" y=\"152\" width=\"58\" height=\"26\" rx=\"6\"/><text class=\"hand\" x=\"56\" y=\"170\" font-size=\"15\">review</text><rect class=\"pen-a\" x=\"116\" y=\"152\" width=\"58\" height=\"26\" rx=\"6\"/><text class=\"hand\" x=\"124\" y=\"170\" font-size=\"15\" style=\"fill:var(--accent)\">submit</text><path class=\"pen\" d=\"M176 196 c6 -16 4 -24 -6 -26 l0 -14 c0 -6 8 -6 8 0 v10 c4 -2 8 -1 9 3 c4 -2 8 0 8 4 c4 -1 8 2 7 7 c-1 10 -4 16 -8 22\"/><text class=\"hand\" x=\"206\" y=\"120\" font-size=\"16\">you</text><text class=\"hand\" x=\"206\" y=\"138\" font-size=\"16\">press it</text>"
+  },
+  "mood": {
+    "viewBox": "0 0 280 214",
+    "label": "Pen sketch of Mood Circle: a small circle of friends’ faces",
+    "body": "<circle class=\"pen\" cx=\"140\" cy=\"110\" r=\"70\" style=\"stroke-dasharray:4 7\"/><circle class=\"pen\" cx=\"140\" cy=\"40\" r=\"17\"/><path class=\"pen\" d=\"M133 42 q7 6 14 0\"/><circle class=\"pen\" cx=\"206\" cy=\"88\" r=\"17\"/><path class=\"pen\" d=\"M199 94 q7 -5 14 0\"/><circle class=\"pen-a\" cx=\"184\" cy=\"166\" r=\"17\"/><path class=\"pen-a\" d=\"M177 166 q7 7 14 0\"/><circle class=\"pen\" cx=\"96\" cy=\"166\" r=\"17\"/><path class=\"pen\" d=\"M90 168 H102\"/><circle class=\"pen\" cx=\"74\" cy=\"88\" r=\"17\"/><path class=\"pen\" d=\"M67 90 q7 6 14 0\"/><g class=\"inkf\"><circle cx=\"135\" cy=\"35\" r=\"2\"/><circle cx=\"145\" cy=\"35\" r=\"2\"/><circle cx=\"201\" cy=\"83\" r=\"2\"/><circle cx=\"211\" cy=\"83\" r=\"2\"/><circle cx=\"91\" cy=\"161\" r=\"2\"/><circle cx=\"101\" cy=\"161\" r=\"2\"/><circle cx=\"69\" cy=\"83\" r=\"2\"/><circle cx=\"79\" cy=\"83\" r=\"2\"/></g><g class=\"accf\"><circle cx=\"179\" cy=\"161\" r=\"2\"/><circle cx=\"189\" cy=\"161\" r=\"2\"/></g>"
+  }
+} as const;
+const a = art[name];
+---
+<svg viewBox={a.viewBox} role="img" aria-label={a.label} set:html={a.body} />
